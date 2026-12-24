@@ -18,7 +18,7 @@ This mod adds in-game panels for debugging: loot and containers, game console co
 
 ## Installation
 
-1. Requires [MelonLoader](https://melonwiki.xyz/) **0.7.4** (IL2CPP) installed for The Long Dark.
+1. Requires [MelonLoader](https://melonwiki.xyz/) **0.7.5** (IL2CPP) installed for The Long Dark.
 2. Download the ready-made `DebugPanels.dll` from the [Releases](https://github.com/StrelokOfficial/DebugPanels/releases) section — the file is attached to release `v0.1.0` (under “Assets”).
 3. Put the file into the `Mods` folder inside the game folder (the game must be closed).
 4. Launch the game. `MelonLoader/Latest.log` should contain the mod's startup line: `DebugPanels загружено: F1 — консоль, F2 — лут, F3 — контейнеры, F4 — прибой` (the log message is in Russian).
@@ -27,7 +27,7 @@ This mod adds in-game panels for debugging: loot and containers, game console co
 
 This section is only needed if you modify the code yourself. To play, just download the ready-made `DebugPanels.dll` from the [Releases](https://github.com/StrelokOfficial/DebugPanels/releases) section.
 
-You will need the .NET 6 SDK and The Long Dark installed with MelonLoader 0.7.4. In the project folder, run in PowerShell:
+You will need the .NET 6 SDK and The Long Dark installed with MelonLoader 0.7.5. In the project folder, run in PowerShell:
 
 ```powershell
 dotnet build src/DebugPanels -c Release -p:TLDDir="C:\path\to\TheLongDark\"

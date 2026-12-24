@@ -18,7 +18,7 @@
 
 ## Установка
 
-1. Нужен [MelonLoader](https://melonwiki.xyz/) **0.7.4** (IL2CPP), установленный для The Long Dark.
+1. Нужен [MelonLoader](https://melonwiki.xyz/) **0.7.5** (IL2CPP), установленный для The Long Dark.
 2. Скачай готовый `DebugPanels.dll` из раздела [Releases](https://github.com/StrelokOfficial/DebugPanels/releases) — файл прикреплён к релизу `v0.1.0` (в разделе «Assets»).
 3. Положи файл в папку `Mods` внутри папки игры (игра при этом должна быть закрыта).
 4. Запусти игру. В `MelonLoader/Latest.log` должна появиться строка `DebugPanels загружено: F1 — консоль, F2 — лут, F3 — контейнеры, F4 — прибой`.
@@ -27,7 +27,7 @@
 
 Раздел нужен, только если ты сам правишь код. Для игры просто скачай готовый `DebugPanels.dll` из раздела [Releases](https://github.com/StrelokOfficial/DebugPanels/releases).
 
-Понадобятся .NET 6 SDK и установленная The Long Dark с MelonLoader 0.7.4. В папке проекта выполни в PowerShell:
+Понадобятся .NET 6 SDK и установленная The Long Dark с MelonLoader 0.7.5. В папке проекта выполни в PowerShell:
 
 ```powershell
 dotnet build src/DebugPanels -c Release -p:TLDDir="C:\путь\к\TheLongDark\"
