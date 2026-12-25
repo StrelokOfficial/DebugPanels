@@ -52,8 +52,9 @@ static partial class CommandsDebug
         var id = px + "c:" + name;
         if (name == "add") { AddRows(l, rows, parentKey, px, depth, fav, star, filter, path); return; }
 
-        // teleport и scene — раскрываемый список (решение пользователя, 2026-11-05): Enter на пункте выполняет.
-        if (name == "scene") { SceneRows(l, rows, parentKey, px, depth, fav, star); return; }
+        // teleport, scene и travel — раскрываемые списки (решение пользователя, 2026-11-05): Enter на пункте выполняет.
+        // scene и travel — одинаковая структура: «Регионы» и «Подсцены» по регионам (просьба STRELOK, 2026-12-25).
+        if (name == "scene" || name == "travel") { LocationRows(l, rows, parentKey, px, depth, fav, star, name); return; }
         var sub = name switch
         {
             "teleport" => TeleportTargets(),

@@ -198,23 +198,6 @@ sealed partial class SelectList
         foreach (var l in s_All) if (l.Panel.On) { l.Update(); return; }
     }
 
-    /// <summary>Сцена сменилась: строки держат замыкания на убитые объекты (телепорт), выбор — на их Id (аудит 13.12).
-    /// Раскрытые списки (m_Open) не трогаем: это ключи строк, а не объекты сцены, — панель остаётся в том же виде.</summary>
-    public static void ResetAll()
-    {
-        foreach (var l in s_All)
-        {
-            l.m_Rows = new List<ListRow>();
-            l.m_Header = "";
-            l.m_SelId = null;
-            l.m_ShownSel = null;
-            l.m_SelIndex = 0;
-            l.m_RenderOnly = false;
-            l.m_HoldStart = 0;
-            l.m_HoldNext = 0;
-        }
-    }
-
     void Update()
     {
         // Пока открыта консоль, стрелки и Enter — её (история, ввод команды).

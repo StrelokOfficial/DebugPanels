@@ -2,7 +2,7 @@ using Il2Cpp;
 using MelonLoader;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(DebugPanels.DebugPanelsMod), "DebugPanels", "0.1.0", "STRELOK")]
+[assembly: MelonInfo(typeof(DebugPanels.DebugPanelsMod), "DebugPanels", "0.1.1", "STRELOK")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 
 namespace DebugPanels;
@@ -57,6 +57,7 @@ public sealed class DebugPanelsMod : MelonMod
         // Порционные шаги — каждый в своём try: ошибка осмотра или панели не должна останавливать разбор add и очередь имён.
         try { ContainerDebug.Warm(2f); } catch (Exception ex) { WarnOnce("DP имена заготовок: " + ex.Message); }
         try { CommandsDebug.AddStep(); } catch (Exception ex) { WarnOnce("DP список add: " + ex.Message); }
+        try { CommandsDebug.TravelTick(); } catch (Exception ex) { WarnOnce("DP travel: " + ex.Message); }
         // Раз в 2 с: нет консоли — создаём свою; есть — регистрируем команды панелей (повторно не регистрируются).
         if (Time.unscaledTime < m_NextCheck) return;
         m_NextCheck = Time.unscaledTime + 2f;

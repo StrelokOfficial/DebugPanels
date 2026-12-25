@@ -67,6 +67,8 @@ static partial class GameConsole
         ["trader_quest_docs3"] = _ => Give("GEAR_HiddenWallCache3", "GEAR_BunkerPapers3", "GEAR_BunkerSchematic_C"),
         ["trader_quest_bones"] = _ => Give("GEAR_TraderWyattBonesNote", "GEAR_BunkerPapers4"),
         ["trader_quest_wheel"] = _ => Give("GEAR_HatchWheel", "GEAR_TraderWyattBones"),
+        // Переход в другой наружный регион текущего забега штатным путём игры (см. CommandsTravel.cs).
+        ["travel"] = a => Add(CommandsDebug.Travel(a)),
         // Как mf_clear из ModForge (просьба пользователя, 2026-11-05): всё из инвентаря методом игры Inventory.DestroyAllGear.
         ["inventory_clear"] = _ =>
         {

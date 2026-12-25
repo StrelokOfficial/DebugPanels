@@ -14,14 +14,15 @@ This mod adds in-game panels for debugging: loot and containers, game console co
 - **F2 — loot** on the ground around you (`debug_loot`).
 - **F3 — containers** (`debug_containers`): container contents and item inspection.
 - **F4 — beachcombing** (`debug_beachcombing`).
-- **F5 — console commands** (`debug_commands`): every game command, grouped alphabetically. Enter on a group expands or collapses it; Enter on a command runs it immediately. Parameters are switched with the ← → arrow keys. The `add` command for adding an item is here too.
+- **F5 — console commands** (`debug_commands`): every game command, grouped alphabetically. Enter on a group expands or collapses it; Enter on a command runs it immediately. Parameters are switched with the ← → arrow keys. The `add` command for adding an item is here too. The selected row stays put after a scene change.
+- **`travel` — move to another location** through the game's regular scene transition (F1 or F5): regions, transition zones, track sections and interiors. The current location is saved and previously visited ones are restored. In F5 the list works like `scene`: “Regions” and “Interiors” grouped by region; an interior opens with one key press — through its region's real entrance, automatically.
 - **Item inspection:** left Ctrl lowers the item's condition by 1%, left Shift raises it by 1%. Holding the key speeds up the step. Handy for testing damage masks on the model and the paper doll.
 - **Skip the intro** — the opening screens can be skipped.
 
 ## Installation
 
 1. Requires [MelonLoader](https://melonwiki.xyz/) **0.7.5** (IL2CPP) installed for The Long Dark.
-2. Download the ready-made `DebugPanels.dll` from the [Releases](https://github.com/StrelokOfficial/DebugPanels/releases) section — the file is attached to release `v0.1.0` (under “Assets”).
+2. Download the ready-made `DebugPanels.dll` from the [Releases](https://github.com/StrelokOfficial/DebugPanels/releases) section — the file is attached to release `v0.1.1` (under “Assets”).
 3. Put the file into the `Mods` folder inside the game folder (the game must be closed).
 4. Launch the game. `MelonLoader/Latest.log` should contain the mod's startup line: `DebugPanels загружено: F1 — консоль, F2 — лут, F3 — контейнеры, F4 — прибой` (the log message is in Russian).
 
@@ -43,4 +44,4 @@ Set `TLDDir` to your game folder; the trailing backslash is required. The built 
 - `README_RUS.md` — this description in Russian.
 - `README_EN.md` — this description in English.
 
-The ready-made `DebugPanels.dll` is not stored in the repository; download it from [Releases](https://github.com/StrelokOfficial/DebugPanels/releases) — the file is attached to release `v0.1.0`. Nothing else is here: no game assemblies, no game assets, no logs, no development notes.
+The ready-made `DebugPanels.dll` is not stored in the repository; download it from [Releases](https://github.com/StrelokOfficial/DebugPanels/releases) — the file is attached to release `v0.1.1`. Nothing else is here: no game assemblies, no game assets, no logs, no development notes.

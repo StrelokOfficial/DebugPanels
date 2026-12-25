@@ -25,8 +25,13 @@ static partial class CommandsDebug
     static float s_TpAt = -10f;
     static readonly string[] s_TpHidden = { "GEAR_Stick", "GEAR_Stone", "GEAR_Coal", "GEAR_Softwood", "GEAR_Hardwood", "GEAR_ReclaimedWood", "GEAR_Firelog" };
 
-    /// <summary>Сцена сменилась: цели телепорта собраны по прежним объектам — берём заново.</summary>
-    internal static void ResetScene() { s_Tp = new(); s_TpAt = -10f; }
+    /// <summary>Сцена сменилась: цели телепорта собраны по прежним объектам — берём заново; travel больше не в полёте.</summary>
+    internal static void ResetScene()
+    {
+        s_Tp = new(); s_TpAt = -10f;
+        s_Traveling = false; s_TravelTarget = null;
+        if (s_PendingInterior == null) s_TravelDeadline = 0f;   // сторож снят: смена сцены пришла; отложенный вход в подсцену дорабатывает TravelTick
+    }
 
     // Погода и ветер — по-русски; в команду уходит имя игры. Неизвестное имя показывается как есть.
     static List<(string, string)> s_Weather, s_Wind;
@@ -111,16 +116,19 @@ static partial class CommandsDebug
         return s_SceneRu[scene] = v;
     }
 
-    /// <summary>scene: две подгруппы (решение пользователя, 2026-11-05) — «Регионы» (…Region, переходные зоны, участки пути
-    /// архипелага) и «Подсцены» (дома, пещеры, тайники); главное меню не показываем.</summary>
-    static void SceneRows(SelectList l, List<ListRow> rows, string parentKey, string px, int depth, Action<bool> fav, string star)
+    /// <summary>Сцена наружной локации: регион, переходная зона или участок пути. Это группа «Регионы» в scene и полный список travel.</summary>
+    internal static bool IsRegionScene(string n) => n.EndsWith("Region") || n.Contains("TransitionZone") || n.StartsWith("IslandATrackSection");
+
+    /// <summary>Список локаций для scene и travel (структура одинаковая, разное действие и Id): две подгруппы
+    /// «Регионы» (…Region, переходные зоны, участки пути архипелага) и «Подсцены» (дома, пещеры, тайники, по регионам);
+    /// главное меню не показываем. Строка локации выполняет команду name с именем сцены.</summary>
+    static void LocationRows(SelectList l, List<ListRow> rows, string parentKey, string px, int depth, Action<bool> fav, string star, string name)
     {
         var all = SceneTargets().Select(x => x.Item1).Where(n => n != "MainMenu").ToList();
-        static bool IsRegion(string n) => n.EndsWith("Region") || n.Contains("TransitionZone") || n.StartsWith("IslandATrackSection");
-        var subKey = px + "sub:scene";
+        var subKey = px + "sub:" + name;
         bool open = l.IsOpen(subKey);
-        rows.Add(new ListRow { Id = px + "c:scene", Group = parentKey, Child = true, Sign = open ? "[−]" : "[+]", Fav = fav,
-            Text = $"{Ind(depth)}scene ({all.Count}){star}{Res("scene")}", Expand = subKey, Hint = "раскрыть/свернуть" });
+        rows.Add(new ListRow { Id = px + "c:" + name, Group = parentKey, Child = true, Sign = open ? "[−]" : "[+]", Fav = fav,
+            Text = $"{Ind(depth)}{name} ({all.Count}){star}{Res(name)}", Expand = subKey, Hint = "раскрыть/свернуть" });
         if (!open) return;
         var cmp = StringComparer.CurrentCultureIgnoreCase;
 
@@ -139,24 +147,25 @@ static partial class CommandsDebug
             foreach (var s in list.OrderBy(n => SceneRu(n) ?? n, cmp))   // по алфавиту видимого названия
             {
                 var a = s;
-                rows.Add(new ListRow { Id = $"{px}s:scene:{s}", Group = parent, Child = true, Sign = "└",
+                rows.Add(new ListRow { Id = $"{px}s:{name}:{s}", Group = parent, Child = true, Sign = "└",
                     Text = $"{Ind(d)}{SceneRu(s) ?? s}\v<color=#c8c8c8>{s}</color>",
-                    Hint = "загрузить сцену", Teleport = () => s_Result["scene"] = GameConsole.Run($"scene {a}") });
+                    Hint = name == "scene" ? "загрузить сцену" : "перейти штатным путём",
+                    Teleport = () => s_Result[name] = GameConsole.Run($"{name} {a}") });
             }
         }
 
-        var regions = all.Where(IsRegion).ToList();
-        var regKey = px + "scene:Регионы";
+        var regions = all.Where(IsRegionScene).ToList();
+        var regKey = px + name + ":Регионы";
         if (regions.Count > 0 && Folder(regKey, subKey, depth + 1, "Регионы", regions.Count)) Scenes(regions, regKey, depth + 2);
 
         // Подсцены — по регионам, к которым относятся (InterfaceManager.GetRegionForScene; решение пользователя, 2026-11-05).
-        var subs = all.Where(n => !IsRegion(n)).ToList();
-        var subsKey = px + "scene:Подсцены";
+        var subs = all.Where(n => !IsRegionScene(n)).ToList();
+        var subsKey = px + name + ":Подсцены";
         if (subs.Count == 0 || !Folder(subsKey, subKey, depth + 1, "Подсцены", subs.Count)) return;
         foreach (var g in subs.GroupBy(RegionOf).Select(g => (title: g.Key == null ? "Без региона" : SceneRu(g.Key) ?? g.Key, list: g.ToList()))
                      .OrderBy(g => g.title == "Без региона" ? 1 : 0).ThenBy(g => g.title, cmp))
         {
-            var key = px + "scene:Подсцены:" + g.title;
+            var key = px + name + ":Подсцены:" + g.title;
             if (Folder(key, subsKey, depth + 2, g.title, g.list.Count)) Scenes(g.list, key, depth + 3);
         }
     }

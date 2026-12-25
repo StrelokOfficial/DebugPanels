@@ -8,7 +8,11 @@ namespace DebugPanels;
 /// (в консоли — «> команда» и ответ, ответ ещё и под строкой). Параметры — стрелками ← →.</summary>
 static partial class CommandsDebug
 {
-    internal static readonly SelectList List = new("debug_commands", KeyCode.F5, Source, enterHint: "раскрыть/свернуть группу, на команде — выполнить");
+    /// <summary>Выбор на F5 переживает смену сцены: после travel/scene курсор остаётся на выбранной локации (просьба STRELOK, 2026-12-25).</summary>
+    internal static readonly SelectList List = new("debug_commands", KeyCode.F5, Source, enterHint: "раскрыть/свернуть группу, на команде — выполнить")
+    {
+        KeepSelectionOnScene = true,
+    };
     internal static DebugPanel Panel => List.Panel;
 
     /// <summary>Группы по порядку проверки: первая подходящая. Шаблон «x*» — начало имени, иначе имя целиком. Не подошло — «Прочее».</summary>
@@ -35,7 +39,7 @@ static partial class CommandsDebug
             "suppress_blizzards", "beachcombing_force_blizzard", "fog_scale", "toxicfog_*", "force_electrostatic_fog", "inhibit_toxicfog_stunned",
             "timeofday_display", "show_tod_slider", "validate_time", "show_unknown_timeofday", "decayscale", "snowpatch", "show_temperature",
             "show_running_temp_bonus" }),
-        ("Перемещение и карта", new[] { "teleport", "warp", "scene", "scene_*", "jump_to_*", "rejump", "create_jump", "set_jump_creation",
+        ("Перемещение и карта", new[] { "teleport", "warp", "travel", "scene", "scene_*", "jump_to_*", "rejump", "create_jump", "set_jump_creation",
             "unlock_region", "lock_region", "map_*", "mapmarker_*", "set_spawn", "list_unexplored_interiors", "survey*", "show_coords",
             "show_location_reveal", "*faithful_cartographer", "debug_position" }),
         ("Персонаж", new[] { "set_cold", "set_condition", "set_fatigue", "set_hunger", "set_thirst", "get_*", "god", "invulnerable", "neverdie",
