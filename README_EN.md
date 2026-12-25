@@ -2,6 +2,8 @@
 
 [Русский](README_RUS.md) | **English**
 
+> **Auto-updates:** this mod can update itself through the [STRELOKmodsAutoUpdater](https://github.com/StrelokOfficial/STRELOKmodsAutoUpdater) plugin. Install the plugin once into the `Plugins` folder (not `Mods`); on every game launch it checks fresh GitHub releases of STRELOK mods and replaces the installed dll with the new one, keeping the old version as a backup. See the plugin README for installation and details.
+
 Debug panels for **The Long Dark** (MelonLoader, IL2CPP). Author: STRELOK.
 
 This mod adds in-game panels for debugging: loot and containers, game console commands, and changing an item's condition while inspecting it. Only one panel is open at a time.
